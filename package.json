@@ -1,0 +1,26 @@
+{
+  "name": "basic-script-access",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Files, programs and the internet for BasicScript scripts, each act asked of the host first.",
+  "license": "MIT",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "node.js",
+    "web.js",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "test:browser": "node tests/browser/run.js",
+    "test:all": "npm test && npm run test:browser"
+  },
+  "devDependencies": {
+    "basic-script": "https://github.com/mchiver/basic-script/archive/refs/tags/v1.2.0.tar.gz",
+    "playwright": "1.56.0"
+  }
+}
