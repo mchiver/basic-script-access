@@ -39,7 +39,7 @@
     "@mchiver/basic-script": "0.1.x"
   },
   "devDependencies": {
-    "@mchiver/basic-script": "https://github.com/mchiver/basic-script/archive/refs/tags/v0.1.0.tar.gz",
+    "@mchiver/basic-script": "0.1.0",
     "playwright": "1.56.0"
   }
 }
