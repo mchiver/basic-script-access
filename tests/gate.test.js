@@ -7,7 +7,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const BasicScript = require('basic-script');
+const BasicScript = require('@mchiver/basic-script');
 const makeAccess = require('..');
 
 const access = makeAccess(BasicScript);

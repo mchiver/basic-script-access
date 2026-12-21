@@ -1,5 +1,5 @@
 /*
- * basic-script-access: the internet, for scripts. For a browser and for Node; needs fetch.
+ * @mchiver/basic-script-access: the internet, for scripts. For a browser and for Node; needs fetch.
  *
  *   page = Web.Get("https://example.com/")                    the text the address answers with
  *   answer = Web.Post("https://example.com/hook", text)       sends text, gives the text of the answer
@@ -67,9 +67,9 @@
      * options.timeout: the most milliseconds one request may take (30000 if not given; 0 for no limit).
      */
     return function web(runtime, options) {
-      if (!runtime || typeof runtime.ask !== 'function') throw new TypeError('basic-script-access: Web needs a Runtime of basic-script 1.1.0 or later');
+      if (!runtime || typeof runtime.ask !== 'function') throw new TypeError('@mchiver/basic-script-access: Web needs a Runtime of @mchiver/basic-script');
       if (!runtime.host || typeof runtime.host.allow !== 'function') {
-        throw new Error('basic-script-access: Web is not given to a Runtime without a gate. Give the Runtime host.allow(act), which is asked before each act.');
+        throw new Error('@mchiver/basic-script-access: Web is not given to a Runtime without a gate. Give the Runtime host.allow(act), which is asked before each act.');
       }
       var timeout = options && options.timeout !== undefined ? options.timeout : 30000;
       return Object.freeze({

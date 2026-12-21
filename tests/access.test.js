@@ -11,7 +11,7 @@ const fs = require('fs');
 const http = require('http');
 const os = require('os');
 const path = require('path');
-const BasicScript = require('basic-script');
+const BasicScript = require('@mchiver/basic-script');
 const access = require('..')(BasicScript);
 
 /** A Runtime with the access objects, whose host answers the gate with answer(act) and notes what it was asked. */

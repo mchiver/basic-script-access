@@ -2,7 +2,7 @@
 /*
  * The browser test:  npm run test:browser
  *
- * Serves the files of the engine (from the basic-script package), web.js and the test page on
+ * Serves the files of the engine (from the @mchiver/basic-script package), web.js and the test page on
  * a free local port, and drives headless Chromium through Playwright: in a real browser a
  * script reaches an address only after the gate allowed it.
  *
@@ -15,7 +15,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
-const BasicScript = require('basic-script');
+const BasicScript = require('@mchiver/basic-script');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 

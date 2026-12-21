@@ -1,8 +1,8 @@
 /*
- * basic-script-access, under Node:
+ * @mchiver/basic-script-access, under Node:
  *
- *   const BasicScript = require('basic-script');
- *   const access = require('basic-script-access')(BasicScript);
+ *   const BasicScript = require('@mchiver/basic-script');
+ *   const access = require('@mchiver/basic-script-access')(BasicScript);
  *
  * What lets BasicScript scripts reach outside themselves: files, programs and the internet.
  * The language ships none of it. A host that wants it takes this package, hands it the engine
@@ -22,7 +22,8 @@
  * through host.allow of the Runtime, before each act, every time. A Runtime without host.allow
  * has no gate, and is refused here: making an object for it throws.
  *
- * The package is handed the engine and depends on nothing.
+ * The package is handed the engine and never requires it. Its package.json names the engine
+ * as a peer, so that npm says which versions of it these objects were built against.
  */
 'use strict';
 
@@ -35,7 +36,7 @@ function optionsOf(value) {
 
 module.exports = function (BasicScript) {
   if (!BasicScript || typeof BasicScript.err !== 'function' || typeof BasicScript.Runtime !== 'function') {
-    throw new TypeError("basic-script-access is handed the engine: require('basic-script-access')(require('basic-script'))");
+    throw new TypeError("@mchiver/basic-script-access is handed the engine: require('@mchiver/basic-script-access')(require('@mchiver/basic-script'))");
   }
   const node = makeNode(BasicScript);
   const web = makeWeb(BasicScript);

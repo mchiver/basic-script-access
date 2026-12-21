@@ -1,5 +1,5 @@
 /*
- * basic-script-access: the files and the programs of the machine, for scripts. Node only.
+ * @mchiver/basic-script-access: the files and the programs of the machine, for scripts. Node only.
  *
  *   text = Files.Read("notes.txt")            the text of a file (UTF-8)
  *   Files.Write "notes.txt", text             writes a file, in place of what was there
@@ -25,9 +25,9 @@ const WINDOWS = process.platform === 'win32';
 
 /** Refuses a Runtime without a gate: the engine would then let every act proceed unasked. */
 function gated(runtime, what) {
-  if (!runtime || typeof runtime.ask !== 'function') throw new TypeError('basic-script-access: ' + what + ' needs a Runtime of basic-script 1.1.0 or later');
+  if (!runtime || typeof runtime.ask !== 'function') throw new TypeError('@mchiver/basic-script-access: ' + what + ' needs a Runtime of @mchiver/basic-script');
   if (!runtime.host || typeof runtime.host.allow !== 'function') {
-    throw new Error('basic-script-access: ' + what + ' is not given to a Runtime without a gate. Give the Runtime host.allow(act), which is asked before each act.');
+    throw new Error('@mchiver/basic-script-access: ' + what + ' is not given to a Runtime without a gate. Give the Runtime host.allow(act), which is asked before each act.');
   }
 }
 

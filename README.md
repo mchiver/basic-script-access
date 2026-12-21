@@ -1,4 +1,4 @@
-# basic-script-access
+# @mchiver/basic-script-access
 
 Files, programs and the internet for [BasicScript](https://github.com/mchiver/basic-script) scripts.
 
@@ -16,22 +16,19 @@ Web.Post "https://example.com/hook", text
 
 ## Taking it
 
-In the `package.json` of the program that uses it, next to the engine:
+Next to the engine:
 
-```json
-"dependencies": {
-  "basic-script": "github:mchiver/basic-script#v1.2.0",
-  "basic-script-access": "github:mchiver/basic-script-access#v0.1.0"
-}
+```
+npm install @mchiver/basic-script @mchiver/basic-script-access
 ```
 
-It needs `basic-script` 1.1.0 or later, which has the gate. It is handed the engine and depends on nothing itself.
+It is handed the engine and never requires it. It names the engine as a peer, `@mchiver/basic-script` 0.1.x: npm brings the engine when the program has none, and warns when the program has another version. Each version on npm is a tag in the repository, `v` and the number.
 
 ## Using it under Node
 
 ```js
-const BasicScript = require('basic-script');
-const access = require('basic-script-access')(BasicScript);
+const BasicScript = require('@mchiver/basic-script');
+const access = require('@mchiver/basic-script-access')(BasicScript);
 
 const runtime = new BasicScript.Runtime({
   maxSteps: 1000000,
